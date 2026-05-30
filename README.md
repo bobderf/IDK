@@ -1,6 +1,18 @@
-# My C Project
+# IDK
 
-A basic C project using CMake.
+> A basic C project using CMake and SDL3.
+
+## Goals
+
+*There is no given progression of these goals proceeding.*
+
+- [ ] Get the basics setup.
+- [ ] Rigidbody physics system.
+- [ ] Collision System.
+- [ ] 2D voxel optimized renderer.
+- [ ] Entity Editor.
+- [ ] Deformation and destruction of entity's.
+- [ ] Multiplayer through client connections.
 
 ## Building
 
@@ -10,4 +22,4 @@ A basic C project using CMake.
 
 ## Running
 
-After building, run the executable: `./build/myapp`
+Just find the executable it's not difficult.
