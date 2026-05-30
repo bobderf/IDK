@@ -14,6 +14,7 @@ int8_t Player_Init(Player *player, FVector2d position, const char *name, InputMa
     player->position = position;
     player->move_force = PLAYER_MOVE_FORCE;
     player->mass = PLAYER_MASS;
+    player->velocity_loss = PLAYER_VEL_LOSS;
     // Initialize the collider
     player->Collider.x = player->position.x;
     player->Collider.y = player->position.y;
@@ -28,12 +29,16 @@ int8_t Player_Update(Player *player) {
         printf("ERROR: Player_Update: Invalid player\n");
         return INVALID_PARAMETERS; // Invalid player
     }
+    // Decrease velocity from friction
+    player->velocity = FVector2d_Scale(player->velocity, player->velocity_loss);
+    // Normalize the input vector
+    FVector2d normalInput = FVector2d_Normalize(Vector2dToFloat(player->input_manager->input_vector));
     // Update player velocity based on input
-    player->velocity.x += (player->move_force * player->input_manager->input_vector.x) / player->mass;
-    player->velocity.y += (player->move_force * player->input_manager->input_vector.y) / player->mass;
+    FVector2d force = FVector2d_Scale(normalInput, player->move_force);
+    FVector2d acceleration = FVector2d_Scale(force, (1 / player->mass));
+    player->velocity = FVector2d_Add(player->velocity, acceleration);
     // Change the player's position based on velocity
-    player->position.x += player->velocity.x;
-    player->position.y += player->velocity.y;
+    player->position = FVector2d_Add(player->position, player->velocity);
     // Move the collider with the player
     player->Collider.x = player->position.x;
     player->Collider.y = player->position.y;
@@ -42,12 +47,17 @@ int8_t Player_Update(Player *player) {
 
 // Function to render the player
 int8_t Player_Render(Player *player, SDL_Renderer *renderer) {
-    if (!player || !renderer) {
-        printf("ERROR: Player_Render: Invalid parameters\n");
-        return INVALID_PARAMETERS; // Invalid parameters
-    }
     // Render player collider for now
-    DrawCollider(renderer, &player->Collider);
+    //DrawCollider(renderer, &player->Collider);
+    SDL_SetRenderDrawColor(renderer, 0, 0, 255, SDL_ALPHA_OPAQUE);
+    SDL_RenderFillRect(renderer, &player->Collider);
+    // Draw some debug text
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
+    SDL_RenderDebugTextFormat(renderer, 20, 20, "VelX: %.2f", player->velocity.x);
+    SDL_RenderDebugTextFormat(renderer, 20, 40, "Vely: %.2f", player->velocity.y);
+    FVector2d normal = FVector2d_Normalize(player->velocity);
+    SDL_RenderDebugTextFormat(renderer, 20, 60, "nX: %.2f", normal.x);
+    SDL_RenderDebugTextFormat(renderer, 20, 80, "nY: %.2f", normal.y);
     return SUCCESS; // Success
 }
 

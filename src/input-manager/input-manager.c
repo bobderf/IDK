@@ -11,52 +11,51 @@ uint8_t InputManager_Init(InputManager *manager) {
 }
 
 uint8_t InputManager_Update(InputManager *manager, SDL_Event *event) {
-    if (!manager || !event) {
-        printf("ERROR: InputManager_Update: Invalid parameters\n");
-        return INVALID_PARAMETERS; // Invalid parameters
-    }
     SDL_Scancode scancode = event->key.scancode;
+    static int xInput;
+    static int yInput;
     // Use the SDL event to update the input state of the vectors.
     switch (event->type) {
         case SDL_EVENT_KEY_DOWN:
-            // Update input_vector based on the scancode
-            switch (scancode) {
-                case SDL_SCANCODE_W:
-                    manager->input_vector.y = -1; // Move up
-                    break;
-                case SDL_SCANCODE_S:
-                    manager->input_vector.y = 1; // Move down
-                    break;
-                case SDL_SCANCODE_A:
-                    manager->input_vector.x = -1; // Move left
-                    break;
-                case SDL_SCANCODE_D:
-                    manager->input_vector.x = 1; // Move right
-                    break;
-                default:
-                    break; // No change for other keys
+            // Adding to the input value
+            if (scancode == SDL_SCANCODE_W){
+                yInput += -1;
+            }
+            if (scancode == SDL_SCANCODE_S){
+                yInput += 1;
+            }
+            if (scancode == SDL_SCANCODE_A){
+                xInput += -1;
+            }
+            if (scancode == SDL_SCANCODE_D){
+                xInput += 1;
             }
             break;
         case SDL_EVENT_KEY_UP:
-            // Update input_vector based on the scancode
-            switch (scancode) {
-                case SDL_SCANCODE_W:
-                    manager->input_vector.y = 0; // Stop moving up
-                    break;
-                case SDL_SCANCODE_S:
-                    manager->input_vector.y = 0; // Stop moving down
-                    break;
-                case SDL_SCANCODE_A:
-                    manager->input_vector.x = 0; // Stop moving left
-                    break;
-                case SDL_SCANCODE_D:
-                    manager->input_vector.x = 0; // Stop moving right
-                    break;
-                default:
-                    break; // No change for other keys
+            // Subtracting from the input value
+            if (scancode == SDL_SCANCODE_W){
+                yInput -= -1;
+            }
+            if (scancode == SDL_SCANCODE_S){
+                yInput -= 1;
+            }
+            if (scancode == SDL_SCANCODE_A){
+                xInput -= -1;
+            }
+            if (scancode == SDL_SCANCODE_D){
+                xInput -= 1;
             }
             break;
+        case SDL_EVENT_QUIT:
+            return QUIT; // Quit event
+        default:
+            break; // No change for other events
     }
+    // Cap the input values and turn it into the vector
+    xInput = SDL_clamp(xInput, -1, 1);
+    yInput = SDL_clamp(yInput, -1, 1);
+    // Converting the values back into the input vector to keep a smoother input system.
+    manager->input_vector = (Vector2d) {xInput, yInput};
     // Update input state based on the event
     return SUCCESS; // Success
 }

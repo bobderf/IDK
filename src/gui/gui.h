@@ -8,6 +8,7 @@ typedef struct GUI {
     int biggayblackguy;
 } GUI;
 
-int8_t ihatelittlequeerboys(GUI *gui);
+int8_t GUI_Init(GUI *gui, SDL_Renderer *renderer);
+int8_t GUI_Update(GUI *gui);
 
 #endif // GUI_H

@@ -1,9 +1,9 @@
 #ifndef INPUT_MANAGER_H
 #define INPUT_MANAGER_H
-
+// Made header includes
 #include "../utility/utility.h"
 
-typedef struct InputManager {
+typedef struct {
     FVector2d mouse_position;
     Vector2d input_vector;
 } InputManager;
