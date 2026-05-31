@@ -81,22 +81,3 @@ bool isFVec2d_Zero(FVector2d vec){
     }
     return false;
 }
-
-// Function to draw a rectangular collider with a hollow shape
-int8_t DrawCollider(SDL_Renderer *renderer, SDL_FRect *collider) {
-    if (!renderer || !collider) {
-        printf("ERROR: DrawCollider: Invalid parameters\n");
-        return INVALID_PARAMETERS; // Invalid parameters
-    }
-    // Set draw color to red for the collider
-    SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
-    // Draw the outer rectangle
-    SDL_RenderRect(renderer, collider);
-    // Draw A line across the rect
-    SDL_RenderLine(
-        renderer,
-        collider->x, collider->y,
-        collider->x + collider->w, collider->y + collider->h
-    );
-    return SUCCESS; // Success
-}

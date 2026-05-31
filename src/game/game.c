@@ -38,10 +38,17 @@ SDL_AppResult Game_Init(Game *game) {
     }
     // Return success
     game->state = GAME_STATE_RUNNING;
+    game->last_time = SDL_GetPerformanceCounter();
+    game->current_time = 0;
     return SDL_APP_CONTINUE;
 }
 
 SDL_AppResult Game_Update(Game *game) {
+    // Update to get the delta time for all that good stuff
+    game->current_time = SDL_GetPerformanceCounter();
+    delta_time = (float)(game->current_time - game->last_time) / (double)SDL_GetPerformanceFrequency();
+    game->last_time = game->current_time;
+    // All the lame memory checks are below this
     if (!game) {
         perror("ERROR: Game_Update: Invalid game pointer\n");
         return SDL_APP_FAILURE; // Invalid game pointer

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 //Macros
 #define WINDOW_WIDTH 800
 #define WINDOW_HEIGHT 600
@@ -20,6 +21,8 @@
 #define ALLOCATION_FAILURE -2
 // data types
 #define uint_t unsigned int
+
+float delta_time;
 
 // Game states
 typedef enum {
@@ -69,11 +72,10 @@ FVector2d FVector2d_Scale(FVector2d v, float scalar);
 // Checks if a vector is zero
 bool isFVec2d_Zero(FVector2d vec);
 
+float DeltaTime();
+
 // Vector normalize
 float FVector2d_Magnitude(FVector2d vec);
 FVector2d FVector2d_Normalize(FVector2d vec);
-
-// Draw rectagular collider
-int8_t DrawCollider(SDL_Renderer *renderer, SDL_FRect *collider);
 
 #endif // UTILITY_H

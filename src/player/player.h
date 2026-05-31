@@ -3,6 +3,8 @@
 // Made header includes
 #include "../utility/utility.h"
 #include "../input-manager/input-manager.h"
+#include "../physics/rigidbody/rigidbody.h"
+#include "../physics/collider/collider.h"
 // Macros
 #define PLAYER_MOVE_FORCE 1.0f
 #define PLAYER_MASS 1000.0f
@@ -12,14 +14,10 @@
 
 typedef struct Player {
     //Physics properties
-    SDL_FRect Collider;
-    FVector2d position;
-    FVector2d velocity;
-    float move_force;
-    float mass;
-    float velocity_loss;
+    Rigidbody rb;
     // Other properties
     char name[50];
+    // Input properties
     InputManager *input_manager;
 } Player;
 

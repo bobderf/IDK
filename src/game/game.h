@@ -16,6 +16,9 @@ typedef struct {
     InputManager input_manager;
     Player player;
     GUI gui;
+    // delta time stuff
+    Uint64 last_time;
+    Uint64 current_time;
 } Game;
 
 SDL_AppResult Game_Init(Game *game);
